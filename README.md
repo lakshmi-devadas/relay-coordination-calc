@@ -5,8 +5,7 @@
 **A Streamlit web app for IDMT overcurrent relay coordination on a radial feeder.**
 Enter relay settings in a table and the app plots the time-current curves. It checks the coordination time interval (CTI) across the full through-fault range and can grade every upstream TMS in one click.
 
-<!-- After deploying on Streamlit Community Cloud, replace this line with:
-**▶ Live app:** https://YOUR-APP.streamlit.app -->
+**▶ Live app:** https://relay-coordination.streamlit.app
 
 | Before grading (equal TMS 0.1) | After one click on **Auto-grade TMS** |
 |---|---|
