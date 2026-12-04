@@ -78,10 +78,9 @@ tests/               curve reference values, grading logic, app click-through
 
 ## What I learned
 
-<!-- Your own words. Prompts:
-- The worst margin is not always at maximum fault current: when did you see that, and why does it happen?
-- Why curve saturation at 20 × Is changes the grading
-- What you would add next (earth fault? fuses? directional?) and why -->
+- **The worst margin isn't always at maximum fault.** I first assumed checking the CTI at the downstream relay's max fault current was enough. One of my tests proved otherwise: with a Very Inverse relay (400 A) under a Standard Inverse relay (500 A), the worst margin was at about 631 A, far below the 6,000 A max fault. The two curve shapes converge near pickup, so a single-point check would have passed a miscoordinated pair. That's why the app scans the whole through-fault range and reports where the worst margin occurs.
+- **Curve saturation changes the grading.** Numerical relays stop getting faster above about 20 × Is. In the example, Feeder F1 (300 A pickup) saturates at 6,000 A, but its max fault is 8,000 A, so between those currents its time stays flat instead of falling. That makes F1 slower than the pure equation suggests, which shrinks the margin to the incomer. Ignoring saturation would under-estimate the TMS the incomer needs.
+- **What I'd add next:** earth-fault (51N) grading as a second chain. Earth faults are the most common fault type and have much lower currents, so phase-overcurrent settings alone don't prove the system is protected.
 
 ## Roadmap
 
